@@ -95,5 +95,30 @@ bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
 //add your solution here!
+//recursed off the board
+  if(r>=board.size() || c>=board.size()){
+    return false;
+  }
+  //add letter
+  word+=board[r][c];
+  //if word is a valid prefix or in dict continue
+  if(prefix.find(word)!=prefix.end() ||dict.find(word)!=dict.end() ){
+    //recurse
+		bool x=boggleHelper(dict, prefix, board, word, result, r+dr, c+dc, dr, dc);
+    //if new word doesn't work add old word
+		if(x==false && dict.find(word)!=dict.end()){
+      result.insert(word);
+      return true;
+    }
+		//longer word works
+    if(x==true){
+      return x;
+    }
+		//og word in dictionary
+    else if(dict.find(word)!=dict.end()){
+      return true;
+    }
+  }
+    return false;
 
 }
