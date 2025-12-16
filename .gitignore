@@ -5,3 +5,9 @@ str-hash-test
 hash-check
 boggle-driver
 hw6_tests/
+..gitignore.swp
+.gitignore.save
+.gitignore.save.1
+ht-tes
+hw6_tests.tar.gz
+
